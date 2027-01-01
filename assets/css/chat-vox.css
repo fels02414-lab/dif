@@ -1,0 +1,86 @@
+/* =====================================================================
+   CHAT VOX · DIF Cuautitlán
+   Botón flotante (abajo a la derecha) + ventana de chat de voz.
+   Colores del sitio: vino #74243B / #4B1B27, dorado #C5A16B, blanco.
+   ===================================================================== */
+
+/* Reemplaza al asistente anterior (mismas páginas, un solo chat) */
+.dif-chat-launcher, .dif-chat-panel { display: none !important; }
+
+/* ---------- Botón flotante ---------- */
+.vox-launcher {
+  position: fixed; right: 22px; bottom: 22px; z-index: 1300;
+  width: 72px; height: 72px; padding: 0;
+  border: 3px solid #FFFCF8; border-radius: 50%;
+  background: #FFFCF8; overflow: hidden; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(40, 10, 20, .3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.vox-launcher:hover, .vox-launcher:focus-visible {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 14px 30px rgba(40, 10, 20, .38);
+}
+.vox-launcher:focus-visible { outline: 3px solid #C5A16B; outline-offset: 3px; }
+.vox-launcher img, .vox-head-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* Respaldo si falta la imagen del logo */
+.vox-logo-fallback { display: grid; place-items: center; width: 100%; height: 100%; background: #74243B; color: #FFFCF8; }
+.vox-logo-fallback svg { width: 55%; height: 55%; fill: currentColor; }
+
+/* ---------- Ventana ---------- */
+.vox-panel {
+  position: fixed; right: 22px; bottom: 108px; z-index: 1301;
+  display: none; flex-direction: column; overflow: hidden;
+  width: min(380px, calc(100vw - 28px));
+  height: min(580px, calc(100vh - 130px));
+  background: #FFFCF8; border: 1px solid rgba(105, 28, 50, .15); border-radius: 18px;
+  box-shadow: 0 20px 55px rgba(24, 10, 16, .28);
+  font-family: inherit;
+}
+.vox-panel.is-open { display: flex; animation: vox-in .3s ease; }
+@keyframes vox-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.vox-head {
+  display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem;
+  color: #FFFCF8; background: linear-gradient(135deg, #74243B, #4B1B27);
+  border-bottom: 4px solid #C5A16B;
+}
+.vox-head-logo { flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 50%; background: #FFFCF8; border: 2px solid #FFFCF8; }
+.vox-head-text { flex: 1; min-width: 0; line-height: 1.25; }
+.vox-head-text strong { display: block; font-size: 1rem; }
+.vox-head-text small { color: #F0D7A4; font-size: .75rem; }
+.vox-head button { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; color: #FFFCF8; background: rgba(255,255,255,.14); font-size: 1.2rem; line-height: 1; cursor: pointer; transition: background .2s; }
+.vox-head button:hover { background: rgba(255,255,255,.28); }
+
+.vox-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; background: #F8F0E8; }
+.vox-msg { max-width: 86%; padding: .6rem .85rem; border-radius: 14px; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.vox-msg.bot { align-self: flex-start; color: #35262A; background: #FFFCF8; border: 1px solid #E8D5C5; border-bottom-left-radius: 4px; }
+.vox-msg.user { align-self: flex-end; color: #FFFCF8; background: #74243B; border-bottom-right-radius: 4px; }
+
+/* Lista de las 20 preguntas */
+.vox-faq-toggle { margin: 0 1rem; padding: .45rem .8rem; border: 1px solid #C5A16B; border-radius: 999px; color: #74243B; background: #FFFCF8; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; align-self: flex-start; }
+.vox-faq { display: none; max-height: 150px; overflow-y: auto; margin: 0; padding: .5rem 1rem; list-style: none; border-top: 1px solid #E8D5C5; background: #FFFCF8; }
+.vox-faq.is-open { display: block; }
+.vox-faq button { display: block; width: 100%; padding: .4rem .5rem; border: 0; border-radius: 8px; color: #4B1B27; background: transparent; font: inherit; font-size: .82rem; text-align: left; cursor: pointer; }
+.vox-faq button:hover { background: #F4E7DE; }
+
+/* Entrada: texto + micrófono + enviar */
+.vox-form { display: flex; align-items: center; gap: .5rem; padding: .7rem; border-top: 1px solid #E8D5C5; background: #FFFCF8; }
+.vox-form input { flex: 1; min-width: 0; padding: .65rem .9rem; border: 1px solid #D8C4B6; border-radius: 999px; font: inherit; font-size: .9rem; }
+.vox-form input:focus { outline: 2px solid #C5A16B; border-color: transparent; }
+.vox-form button { flex: none; width: 42px; height: 42px; border: 0; border-radius: 50%; color: #FFFCF8; background: #74243B; font-size: 1rem; cursor: pointer; transition: background .2s, transform .2s; }
+.vox-form button:hover { background: #4B1B27; transform: scale(1.06); }
+.vox-form .vox-mic { color: #74243B; background: #F0D7A4; }
+.vox-form .vox-mic:hover { background: #C5A16B; }
+.vox-form .vox-mic.is-listening { color: #FFFCF8; background: #B83D32; animation: vox-pulse 1.1s infinite; }
+@keyframes vox-pulse { 0% { box-shadow: 0 0 0 0 rgba(192,57,43,.5); } 100% { box-shadow: 0 0 0 12px rgba(192,57,43,0); } }
+.vox-note { padding: 0 .9rem .6rem; background: #FFFCF8; color: #78635A; font-size: .7rem; text-align: center; }
+
+@media (max-width: 600px) {
+  .vox-launcher { right: 14px; bottom: 14px; width: 64px; height: 64px; }
+  .vox-panel { right: 12px; bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vox-launcher, .vox-panel.is-open, .vox-form button { transition: none; animation: none; }
+}
+@media print { .vox-launcher, .vox-panel { display: none !important; } }

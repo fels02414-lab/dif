@@ -1,0 +1,91 @@
+/* Ajustes exclusivos de impresión para el organigrama institucional. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+
+  html, body {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  body main.organigrama-contenedor,
+  body main.organigrama-contenedor figure,
+  body main.organigrama-contenedor figure img {
+    visibility: visible !important;
+  }
+
+  body main.organigrama-contenedor {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body main.organigrama-contenedor figure {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body main.organigrama-contenedor figure img.organigrama-imagen {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 195mm !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+  }
+
+  .organigrama-volver,
+  .organigrama-acciones,
+  .main-header,
+  .footer-official,
+  .skip-link,
+  .dif-chat-launcher,
+  .dif-chat-panel {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Vista web: la imagen ya contiene su encabezado institucional. */
+body main.organigrama-contenedor > header,
+body main.organigrama-contenedor figure figcaption {
+  display: none;
+}
+body main.organigrama-contenedor figure {
+  margin-top: 1rem;
+}

@@ -1,0 +1,12 @@
+REVISIÓN DE ESTRUCTURA – DIF CUAUTITLÁN
+
+Se reorganizó el menú lateral para reflejar los seis bloques del organigrama de referencia. Los conteos incluyen la página principal de cada bloque:
+
+- Secretaría Particular de la Dirección General: 6 páginas (principal + 5 unidades).
+- Órgano Interno de Control: 4 páginas (principal + 3 unidades).
+- Procuraduría de Protección Municipal de Niñas, Niños y Adolescentes: 3 páginas (principal + 2 unidades).
+- Dirección de Asuntos Históricos: 2 páginas (principal + 1 unidad).
+- Dirección de Administración y Finanzas: 7 páginas (principal + 6 unidades).
+- Dirección de Servicios Educativos y Asistencia Social: 7 páginas (principal + 6 unidades).
+
+Se conservó la Dirección General como bloque institucional independiente. Las páginas físicas no se eliminaron; el cambio principal es su agrupación y orden en la navegación. El organigrama gráfico se actualizó para representar los mismos bloques y la numeración 1–30 observada en la imagen de referencia.
